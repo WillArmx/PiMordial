@@ -18,7 +18,8 @@
       "./extensions/index.js"
     ],
     "skills": [
-      "./skills/engineering"
+      "./skills/engineering",
+      "./skills/interface-craft"
     ],
     "prompts": [
       "./prompts"

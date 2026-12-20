@@ -31,7 +31,7 @@ jobs:
       - name: Unit and Pi integration tests
         env:
           PI_BIN: ${{ runner.temp }}/pimordial-pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
-        run: npm test
+        run: node eval/ci-tests.js
       - name: Smoke-test ablation
         env:
           PI_BIN: ${{ runner.temp }}/pimordial-pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js

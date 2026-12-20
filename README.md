@@ -23,16 +23,17 @@ pi remove "$(pwd)"
 
 ## Uso
 
-- `/pimordial`: muestra una vista rápida del directorio actual, estado de Git, tecnologías detectadas y posibles verificaciones.
+- `/pimordial [subdirectorio]`: muestra una vista rápida del directorio actual o un subproyecto, estado de Git, tecnologías detectadas y posibles verificaciones. Ejemplo: `/pimordial packages/api`.
 - `/pimordial-review`: muestra el estado de Git y revisa por separado los cambios preparados y no preparados con `git diff --check`. Señala errores de espacios y marcadores de conflicto detectados por Git, sin ejecutar tests ni modificar archivos. Los archivos sin seguimiento o ignorados no se comprueban; Git puede agrupar directorios sin seguimiento. La salida es una instantánea, no sustituye una revisión del código, las pruebas o un análisis de seguridad.
-- `pimordial_inspect`: herramienta equivalente disponible para el modelo. No ejecuta los scripts detectados. La detección examina hasta 10 000 entradas de la raíz, omite `package.json` si es un enlace simbólico y limita su tamaño; examina solo la raíz y no sustituye leer las instrucciones del proyecto.
+- `pimordial_inspect`: herramienta equivalente disponible para el modelo. No ejecuta los scripts detectados. Detecta scripts comunes de Node y ofrece candidatos para Rust, Go, Maven, Gradle, .NET y Python; acepta un parámetro opcional `path` relativo al directorio de trabajo y examina hasta 10 000 entradas del directorio seleccionado, omite `package.json` si es un enlace simbólico y limita su tamaño; no recorre subdirectorios automáticamente y no sustituye leer las instrucciones del proyecto. En subproyectos sin lockfile o gestor declarado, pide comprobar el gestor del workspace en vez de asumir npm.
 - `/pimordial-audit [alcance]`: pide al modelo una revisión de código sin cambios, con hallazgos, evidencia y riesgos. Por defecto considera los cambios preparados, no preparados y archivos sin seguimiento. Ejemplo: `/pimordial-audit compatibilidad de API`.
 - `/pimordial-verify [objetivo]`: pide al modelo que seleccione y ejecute verificaciones apropiadas para el objetivo, y separe resultados reales de comprobaciones no ejecutadas. Ejemplo: `/pimordial-verify registro de usuarios`.
+- `/skill:interface-craft`: guía específica para diseñar, implementar y verificar interfaces responsivas y accesibles. No garantiza conformidad ni reemplaza pruebas visuales o manuales.
 - `/skill:engineering`: activa una guía concisa para investigar, implementar, verificar y entregar trabajos de ingeniería. Pi también puede seleccionar la habilidad cuando corresponda.
 
 Las dos plantillas `/pimordial-audit` y `/pimordial-verify` se envían al modelo solo al invocarlas. Son instrucciones, no restricciones técnicas: el modelo dispone de las herramientas y permisos de Pi, puede equivocarse y la verificación puede ejecutar comandos del proyecto. Revisa sus acciones y usa aislamiento o permisos apropiados.
 
-Los comandos sugeridos son orientativos: revísalos antes de ejecutarlos, ya que los scripts de proyectos pueden realizar cualquier acción. El estado de Git y los nombres de archivos pueden contener información sensible y se incluyen en el contexto cuando el modelo llama la herramienta. No se leen archivos `.env` ni el código fuente como parte del diagnóstico, aunque `package.json` sí se analiza para detectar scripts. No es una sandbox, un filtro de secretos ni una barrera de seguridad para Pi. La revisión de Git muestra nombres de archivos y diagnósticos, que también pueden contener información sensible. Omite las líneas de código de los diagnósticos, pero no garantiza la eliminación de secretos de nombres o mensajes. Estas operaciones usan Git y su configuración local: no son seguras para repositorios o configuraciones de Git no confiables.
+Los comandos sugeridos son orientativos: revísalos antes de ejecutarlos, ya que los scripts de proyectos pueden realizar cualquier acción. El estado de Git y los nombres de archivos pueden contener información sensible y se incluyen en el contexto cuando el modelo llama la herramienta. No se leen archivos `.env` ni el código fuente como parte del diagnóstico, aunque `package.json` sí se analiza para detectar scripts. No es una sandbox, un filtro de secretos ni una barrera de seguridad para Pi. La revisión de Git muestra nombres de archivos y diagnósticos, que también pueden contener información sensible. Omite las líneas de código de los diagnósticos, pero no garantiza la eliminación de secretos de nombres o mensajes. Git puede mostrar el estado del repositorio completo, incluso al inspeccionar un subdirectorio. Los controles de ruta y de enlaces reducen errores accidentales, pero no ofrecen aislamiento frente a cambios concurrentes del sistema de archivos. Estas operaciones usan Git y su configuración local: no son seguras para repositorios o configuraciones de Git no confiables.
 
 ## Pruebas
 
@@ -44,7 +45,7 @@ PI_BIN=/ruta/al/ejecutable/pi npm test
 
 En Windows, proporciona la ruta al archivo JavaScript de Pi, no al lanzador `.cmd`. Ejemplo en PowerShell (ajusta la ruta según tu instalación): `$env:PI_BIN = "$env:APPDATA\npm\node_modules\@earendil-works\pi-coding-agent\dist\bundle\cli.js"; npm test`. También se admite el ejecutable de Pi en Unix. Los scripts de prueba ejecutan el archivo JS mediante Node, sin intermediación de un shell. Las pruebas usan directorios temporales; no requieren credenciales ni hacen llamadas a modelos. Las pruebas de integración necesitan que Pi ya esté instalado y se omiten si no se proporciona `PI_BIN`. Incluyen el registro y eliminación de las plantillas; no evalúan respuestas de modelos.
 
-El flujo de CI está configurado para ejecutar las pruebas en Linux, Windows y macOS con Pi 1.10.0; consulta los resultados de GitHub Actions para saber si han pasado en cada plataforma. El flujo no prueba el doble clic en los instaladores de Windows.
+El flujo de CI está configurado para ejecutar las pruebas en Linux, Windows y macOS con Pi 1.10.0; consulta los resultados de GitHub Actions para saber si han pasado en cada plataforma. La ejecución de CI más reciente disponible pasó en Linux y macOS, pero falló en Windows; la compatibilidad con Windows sigue pendiente de diagnóstico. El flujo no prueba el doble clic en los instaladores de Windows.
 
 ## Ablación de carga
 
@@ -55,6 +56,23 @@ PI_BIN=/ruta/al/ejecutable/pi REPETITIONS=10 node eval/ablation.js > resultados.
 ```
 
 Consulta [resultados y limitaciones](docs/resultados/README.md). Se mide arranque y registro, no calidad de código, tokens ni resolución de tareas.
+
+## Evaluación exploratoria de tareas
+
+`eval/task-suite` compara Pi base, solo extensión, solo habilidades y ambas usando tres tareas públicas pequeñas de JavaScript/Python. Registra cada intento como aprobado, fallido o error, duración y uso de tokens cuando Pi lo informa. Incluye un caso donde no se debe modificar un archivo ya correcto. Los verificadores y tareas están en este repositorio: no son secretos ni representan proyectos reales, interfaces, todos los lenguajes o una evaluación resistente a trampas.
+
+**Seguridad y coste:** el agente puede ejecutar comandos y el verificador ejecuta código generado con los permisos del proceso. Los directorios temporales no son una sandbox y el límite de tiempo no garantiza detener procesos descendientes. Ejecuta únicamente en una máquina o contenedor desechable adecuadamente aislado, con acceso de red y credenciales mínimas. Las solicitudes al modelo pueden generar cargos; no se aplica límite de gasto ni de tokens.
+
+Con Pi y Python 3.8+ instalados, y un proveedor configurado en Pi dentro de ese entorno:
+
+```sh
+PI_BIN=/ruta/al/ejecutable/pi node eval/task-suite/run.js \
+  --allow-agent-execution --model proveedor/modelo --repeats 1 > resultados.json
+```
+
+En Windows, `PI_BIN` debe apuntar al archivo JavaScript de Pi, como en la sección Pruebas. Se hacen 12 intentos por repetición y se pueden ajustar `--repeats` (1–10) y `--timeout-seconds` (10–1800, por intento). Se usa el mismo modelo en cada variante, pero la configuración global de Pi y el proveedor pueden influir. `--offline` desactiva operaciones de arranque de Pi, no la llamada al modelo. El informe no contiene transcripciones, y no calcula coste. Configura la autenticación directamente en Pi; no compartas credenciales ni subas resultados sensibles.
+
+Se han validado los verificadores y el circuito con un agente simulado, no con un modelo real. Para conclusiones sobre calidad se necesitan tareas privadas, aislamiento verificable, suficientes repeticiones, presupuestos equivalentes y revisión independiente.
 
 ## Alcance y evolución
 

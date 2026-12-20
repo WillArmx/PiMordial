@@ -27,6 +27,7 @@ test('real Pi installs, loads package resources over RPC, and removes it', { ski
   assert(response.data.commands.some(c => c.name === 'pimordial' && c.source === 'extension'));
   assert(response.data.commands.some(c => c.name === 'pimordial-review' && c.source === 'extension'));
   assert(response.data.commands.some(c => c.name === 'skill:engineering' && c.source === 'skill'));
+  assert(response.data.commands.some(c => c.name === 'skill:interface-craft' && c.source === 'skill'));
   for (const name of ['pimordial-audit', 'pimordial-verify']) {
     assert(response.data.commands.some(c => c.name === name && c.source === 'prompt'));
   }
@@ -35,14 +36,15 @@ test('real Pi installs, loads package resources over RPC, and removes it', { ski
   assert.match(run(['list']).stdout, /No packages installed/i);
   const after = run(['--mode', 'rpc', '--no-session'], '{\"id\":\"commands\",\"type\":\"get_commands\"}\n');
   const afterCommands = after.stdout.split('\n').filter(Boolean).map(line => JSON.parse(line)).find(line => line.id === 'commands').data.commands;
-  assert(!afterCommands.some(c => ['pimordial-audit', 'pimordial-verify', 'pimordial-review', 'skill:engineering'].includes(c.name)));
+  assert(!afterCommands.some(c => ['pimordial-audit', 'pimordial-verify', 'pimordial-review', 'skill:engineering', 'skill:interface-craft'].includes(c.name)));
 });
 
 test('real Pi executes the registered inspection tool without a model', { skip: !bin && 'Set PI_BIN to a Pi executable' }, async t => {
-  const { writeFile } = await import('node:fs/promises');
+  const { writeFile, mkdir } = await import('node:fs/promises');
   const home = await mkdtemp(join(tmpdir(), 'pimordial tool -'));
   t.after(() => rm(home, { recursive: true, force: true }));
-  await writeFile(join(home, 'package.json'), '{"scripts":{"test":"DO_NOT_EXECUTE"}}');
+  await mkdir(join(home, 'nested folder'));
+  await writeFile(join(home, 'nested folder', 'package.json'), '{"packageManager":"npm@10.0.0","scripts":{"test":"DO_NOT_EXECUTE"}}');
   const env = { ...process.env, PI_CODING_AGENT_DIR: join(home, 'agent'), PI_OFFLINE: '1', HOME: home, USERPROFILE: home };
   const notice = await new Promise((resolveNotice, reject) => {
     const pi = piCommand(bin, ['--offline', '--mode', 'rpc', '--no-session', '--no-extensions', '--no-skills', '-e', join(root, 'eval/tool-probe.js')]);
@@ -61,10 +63,11 @@ test('real Pi executes the registered inspection tool without a model', { skip: 
       }
     });
     child.on('close', code => { clearTimeout(timeout); if (code === 0 && found) resolveNotice(found); else reject(new Error(`Pi exited ${code}: ${stderr}`)); });
-    child.stdin.write('{"type":"prompt","message":"/test_inspect"}\n');
+    child.stdin.write('{"type":"prompt","message":"/test_inspect nested folder"}\n');
   });
   const payload = JSON.parse(notice.message);
   assert.match(payload.content[0].text, /npm run test/);
+  assert.match(payload.content[0].text, /nested folder/);
   assert(!payload.content[0].text.includes('DO_NOT_EXECUTE'));
 });
 

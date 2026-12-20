@@ -10,8 +10,8 @@ export default function (pi) {
   register(proxy);
   pi.registerCommand('test_inspect', {
     description: 'Execute the inspect tool for an integration test',
-    async handler(_args, ctx) {
-      const result = await tool.execute('test', {}, undefined, undefined, ctx);
+    async handler(args, ctx) {
+      const result = await tool.execute('test', args ? { path: args.trim() } : {}, undefined, undefined, ctx);
       ctx.ui.notify(JSON.stringify(result), 'info');
     }
   });

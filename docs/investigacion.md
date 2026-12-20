@@ -24,9 +24,20 @@ Se consideraron tres enfoques: reemplazar el agente completo, instalar una gran 
 - [Node.js: procesos hijos](https://nodejs.org/api/child_process.html): los archivos `.cmd` requieren un shell en Windows, lo que complica las rutas y puede introducir riesgos al pasar argumentos. Las pruebas y la ablación aceptan el archivo JavaScript de Pi y lo ejecutan directamente con Node, conservando la separación de argumentos.
 - [GitHub: pruebas Node.js](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs) y [seguridad en Actions](https://docs.github.com/en/actions/reference/security/secure-use): el CI define una matriz multiplataforma, permisos mínimos y acciones fijadas a commits. Sus resultados no implican automáticamente que la interfaz de doble clic o modelos reales estén probados.
 
+- [W3C: novedades WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/): enfoca la revisión en visibilidad del foco, alternativas a arrastrar y tamaño de controles. La nueva habilidad de interfaces incorpora estas consideraciones sin declarar conformidad automática.
+- [web.dev: experiencias responsivas y accesibles](https://web.dev/articles/pwa-checklist): probar navegación, controles semánticos y distintos tamaños de pantalla es complementario a verificaciones automatizadas.
+- [Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) y [dotnet test](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test): el inspector reconoce estos ecosistemas y sugiere candidatos apropiados sin ejecutar código de proyecto. Los candidatos requieren revisión y no aseguran que existan pruebas.
+
+- [pnpm: workspaces](https://pnpm.io/workspaces): un repositorio puede agrupar varios paquetes. El inspector permite seleccionar un subdirectorio y evita asumir npm si su gestor podría estar definido en la raíz del workspace.
+- [OWASP: prevención de path traversal](https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html): se comparan rutas canónicas y se rechazan rutas externas; esto no elimina las carreras de sistema de archivos ni reemplaza una sandbox.
+
 ## Ablación de carga ejecutada
 
 Se probaron cuatro configuraciones sin proveedor ni modelo: Pi base, solo extensión, solo habilidad y paquete completo. Resultados detallados y reproducibilidad en [resultados](resultados/README.md). Esto comprueba integración y tiempo de arranque, no capacidad de programación.
+
+## Evaluación exploratoria implementada
+
+`eval/task-suite` permite comparar cuatro variantes con tres ejercicios públicos y pequeños; sus verificadores se han comprobado con soluciones correctas e incorrectas y con un agente simulado. No se ejecutaron inferencias con un modelo. No es una sandbox, ni un test privado, ni un sustituto de SWE-bench. [SWE-bench: evaluación](https://www.swebench.com/SWE-bench/guides/evaluation/) inspira la separación entre generación y verificación, pero su infraestructura y alcance son distintos. [Investigación sobre variabilidad](https://arxiv.org/html/2609.33812v1) respalda repetir intentos y no interpretar pocas ejecuciones como una clasificación estable.
 
 ## Protocolo de evaluación de tareas, aún no ejecutado
 

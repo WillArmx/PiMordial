@@ -18,6 +18,9 @@ Se consideraron tres enfoques: reemplazar el agente completo, instalar una gran 
 - [Git diff](https://git-scm.com/docs/git-diff) documenta que el índice y el árbol de trabajo son comparaciones distintas, y que `--check` identifica determinados errores de espacios y marcadores de conflicto. `/pimordial-review` comprueba ambos por separado; no evalúa archivos sin seguimiento ni sustituye tests.
 - [GitHub: ayudar a revisar cambios](https://docs.github.com/en/pull-requests/concepts/helping-others-review-your-changes) recomienda revisar el diff y las comprobaciones antes de solicitar revisión. El nuevo comando facilita una inspección preliminar sin alterar los cambios existentes.
 
+- [Plantillas de prompts de Pi](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/prompt-templates.md): las plantillas se expanden solo al invocarlas y aceptan argumentos. Se añadieron flujos optativos de revisión y verificación en vez de ampliar permanentemente las instrucciones globales.
+- [OWASP: prevención de inyección de prompts](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html): instrucciones en contenido externo pueden desviar al agente y la separación textual no constituye una barrera de seguridad. Las plantillas recuerdan tratar datos externos como no confiables, pero la protección efectiva requiere control de permisos y aislamiento fuera del modelo.
+
 ## Ablación de carga ejecutada
 
 Se probaron cuatro configuraciones sin proveedor ni modelo: Pi base, solo extensión, solo habilidad y paquete completo. Resultados detallados y reproducibilidad en [resultados](resultados/README.md). Esto comprueba integración y tiempo de arranque, no capacidad de programación.

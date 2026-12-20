@@ -1,12 +1,30 @@
 {
   "name": "pimordial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lightweight engineering tools and practices for Pi",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.19.0" },
-  "scripts": { "test": "node --test" },
-  "keywords": ["pi-package"],
-  "pi": { "extensions": ["./extensions/index.js"], "skills": ["./skills/engineering"] },
-  "peerDependencies": { "typebox": "*" }
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.js"
+    ],
+    "skills": [
+      "./skills/engineering"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "peerDependencies": {
+    "typebox": "*"
+  }
 }

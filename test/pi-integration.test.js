@@ -25,9 +25,15 @@ test('real Pi installs, loads package resources over RPC, and removes it', { ski
   assert(response.data.commands.some(c => c.name === 'pimordial' && c.source === 'extension'));
   assert(response.data.commands.some(c => c.name === 'pimordial-review' && c.source === 'extension'));
   assert(response.data.commands.some(c => c.name === 'skill:engineering' && c.source === 'skill'));
+  for (const name of ['pimordial-audit', 'pimordial-verify']) {
+    assert(response.data.commands.some(c => c.name === name && c.source === 'prompt'));
+  }
   assert.doesNotMatch(rpc.stderr, /extension.*error|failed to load/i);
   run(['remove', root]);
   assert.match(run(['list']).stdout, /No packages installed/i);
+  const after = run(['--mode', 'rpc', '--no-session'], '{\"id\":\"commands\",\"type\":\"get_commands\"}\n');
+  const afterCommands = after.stdout.split('\n').filter(Boolean).map(line => JSON.parse(line)).find(line => line.id === 'commands').data.commands;
+  assert(!afterCommands.some(c => ['pimordial-audit', 'pimordial-verify', 'pimordial-review', 'skill:engineering'].includes(c.name)));
 });
 
 test('real Pi executes the registered inspection tool without a model', { skip: !bin && 'Set PI_BIN to a Pi executable' }, async t => {

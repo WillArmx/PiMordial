@@ -26,7 +26,11 @@ pi remove "$(pwd)"
 - `/pimordial`: muestra una vista rápida del directorio actual, estado de Git, tecnologías detectadas y posibles verificaciones.
 - `/pimordial-review`: muestra el estado de Git y revisa por separado los cambios preparados y no preparados con `git diff --check`. Señala errores de espacios y marcadores de conflicto detectados por Git, sin ejecutar tests ni modificar archivos. Los archivos sin seguimiento o ignorados no se comprueban; Git puede agrupar directorios sin seguimiento. La salida es una instantánea, no sustituye una revisión del código, las pruebas o un análisis de seguridad.
 - `pimordial_inspect`: herramienta equivalente disponible para el modelo. No ejecuta los scripts detectados. La detección examina hasta 10 000 entradas de la raíz, omite `package.json` si es un enlace simbólico y limita su tamaño; examina solo la raíz y no sustituye leer las instrucciones del proyecto.
+- `/pimordial-audit [alcance]`: pide al modelo una revisión de código sin cambios, con hallazgos, evidencia y riesgos. Por defecto considera los cambios preparados, no preparados y archivos sin seguimiento. Ejemplo: `/pimordial-audit compatibilidad de API`.
+- `/pimordial-verify [objetivo]`: pide al modelo que seleccione y ejecute verificaciones apropiadas para el objetivo, y separe resultados reales de comprobaciones no ejecutadas. Ejemplo: `/pimordial-verify registro de usuarios`.
 - `/skill:engineering`: activa una guía concisa para investigar, implementar, verificar y entregar trabajos de ingeniería. Pi también puede seleccionar la habilidad cuando corresponda.
+
+Las dos plantillas `/pimordial-audit` y `/pimordial-verify` se envían al modelo solo al invocarlas. Son instrucciones, no restricciones técnicas: el modelo dispone de las herramientas y permisos de Pi, puede equivocarse y la verificación puede ejecutar comandos del proyecto. Revisa sus acciones y usa aislamiento o permisos apropiados.
 
 Los comandos sugeridos son orientativos: revísalos antes de ejecutarlos, ya que los scripts de proyectos pueden realizar cualquier acción. El estado de Git y los nombres de archivos pueden contener información sensible y se incluyen en el contexto cuando el modelo llama la herramienta. No se leen archivos `.env` ni el código fuente como parte del diagnóstico, aunque `package.json` sí se analiza para detectar scripts. No es una sandbox, un filtro de secretos ni una barrera de seguridad para Pi. La revisión de Git muestra nombres de archivos y diagnósticos, que también pueden contener información sensible. Omite las líneas de código de los diagnósticos, pero no garantiza la eliminación de secretos de nombres o mensajes. Estas operaciones usan Git y su configuración local: no son seguras para repositorios o configuraciones de Git no confiables.
 
@@ -38,7 +42,7 @@ npm test
 PI_BIN=/ruta/al/ejecutable/pi npm test
 ```
 
-En PowerShell: `$env:PI_BIN = 'C:\ruta\a\pi.cmd'; npm test`. Las pruebas usan directorios temporales; no requieren credenciales ni hacen llamadas a modelos. La prueba de integración necesita que Pi ya esté instalado y se omite si no se proporciona `PI_BIN`.
+En PowerShell: `$env:PI_BIN = 'C:\ruta\a\pi.cmd'; npm test`. Las pruebas usan directorios temporales; no requieren credenciales ni hacen llamadas a modelos. Las pruebas de integración necesitan que Pi ya esté instalado y se omiten si no se proporciona `PI_BIN`. Incluyen el registro y eliminación de las plantillas; no evalúan respuestas de modelos.
 
 ## Ablación de carga
 

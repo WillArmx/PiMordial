@@ -21,6 +21,9 @@ Se consideraron tres enfoques: reemplazar el agente completo, instalar una gran 
 - [Plantillas de prompts de Pi](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/prompt-templates.md): las plantillas se expanden solo al invocarlas y aceptan argumentos. Se añadieron flujos optativos de revisión y verificación en vez de ampliar permanentemente las instrucciones globales.
 - [OWASP: prevención de inyección de prompts](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html): instrucciones en contenido externo pueden desviar al agente y la separación textual no constituye una barrera de seguridad. Las plantillas recuerdan tratar datos externos como no confiables, pero la protección efectiva requiere control de permisos y aislamiento fuera del modelo.
 
+- [Node.js: procesos hijos](https://nodejs.org/api/child_process.html): los archivos `.cmd` requieren un shell en Windows, lo que complica las rutas y puede introducir riesgos al pasar argumentos. Las pruebas y la ablación aceptan el archivo JavaScript de Pi y lo ejecutan directamente con Node, conservando la separación de argumentos.
+- [GitHub: pruebas Node.js](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs) y [seguridad en Actions](https://docs.github.com/en/actions/reference/security/secure-use): el CI define una matriz multiplataforma, permisos mínimos y acciones fijadas a commits. Sus resultados no implican automáticamente que la interfaz de doble clic o modelos reales estén probados.
+
 ## Ablación de carga ejecutada
 
 Se probaron cuatro configuraciones sin proveedor ni modelo: Pi base, solo extensión, solo habilidad y paquete completo. Resultados detallados y reproducibilidad en [resultados](resultados/README.md). Esto comprueba integración y tiempo de arranque, no capacidad de programación.

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
+import { piCommand } from './pi-process.js';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const bin = process.env.PI_BIN;
@@ -20,7 +21,8 @@ const configurations = [
 const temp = mkdtempSync(path.join(tmpdir(), 'pimordial-ablation-'));
 try {
   const env = { ...process.env, PI_CODING_AGENT_DIR: path.join(temp, 'agent'), HOME: temp, USERPROFILE: temp, PI_OFFLINE: '1' };
-  const versionRun = spawnSync(bin, ['--version'], { env, encoding: 'utf8', timeout: 20000 });
+  const pi = piCommand(bin);
+  const versionRun = spawnSync(pi.command, [...pi.args, '--version'], { env, encoding: 'utf8', timeout: 20000 });
   if (versionRun.status !== 0) throw new Error(`Pi version failed: ${versionRun.stderr}`);
   const measurements = [];
   for (let repeat = 0; repeat < repetitions; repeat++) {
@@ -32,7 +34,7 @@ try {
       if (config.skill) args.push('--skill', path.join(root, 'skills/engineering'));
       const input = '{"id":"commands","type":"get_commands"}\n{"id":"probe","type":"prompt","message":"/eval_probe"}\n';
       const start = performance.now();
-      const result = spawnSync(bin, args, { cwd: temp, env, input, encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024 });
+      const result = spawnSync(pi.command, [...pi.args, ...args], { cwd: temp, env, input, encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024 });
       const elapsedMs = performance.now() - start;
       if (result.status !== 0 || result.error) throw new Error(`${config.name}: ${result.stderr} ${result.error || ''}`);
       const records = result.stdout.trim().split('\n').filter(Boolean).map(line => JSON.parse(line));

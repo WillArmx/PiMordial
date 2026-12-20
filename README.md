@@ -42,7 +42,9 @@ npm test
 PI_BIN=/ruta/al/ejecutable/pi npm test
 ```
 
-En PowerShell: `$env:PI_BIN = 'C:\ruta\a\pi.cmd'; npm test`. Las pruebas usan directorios temporales; no requieren credenciales ni hacen llamadas a modelos. Las pruebas de integración necesitan que Pi ya esté instalado y se omiten si no se proporciona `PI_BIN`. Incluyen el registro y eliminación de las plantillas; no evalúan respuestas de modelos.
+En Windows, proporciona la ruta al archivo JavaScript de Pi, no al lanzador `.cmd`. Ejemplo en PowerShell (ajusta la ruta según tu instalación): `$env:PI_BIN = "$env:APPDATA\npm\node_modules\@earendil-works\pi-coding-agent\dist\bundle\cli.js"; npm test`. También se admite el ejecutable de Pi en Unix. Los scripts de prueba ejecutan el archivo JS mediante Node, sin intermediación de un shell. Las pruebas usan directorios temporales; no requieren credenciales ni hacen llamadas a modelos. Las pruebas de integración necesitan que Pi ya esté instalado y se omiten si no se proporciona `PI_BIN`. Incluyen el registro y eliminación de las plantillas; no evalúan respuestas de modelos.
+
+El flujo de CI está configurado para ejecutar las pruebas en Linux, Windows y macOS con Pi 1.10.0; consulta los resultados de GitHub Actions para saber si han pasado en cada plataforma. El flujo no prueba el doble clic en los instaladores de Windows.
 
 ## Ablación de carga
 

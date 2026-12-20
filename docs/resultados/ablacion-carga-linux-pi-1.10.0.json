@@ -1,0 +1,538 @@
+{
+  "purpose": "Offline load and startup ablation; not a model/task evaluation",
+  "piVersion": "1.10.0",
+  "nodeVersion": "v22.22.3",
+  "platform": "linux/x64",
+  "measurements": [
+    {
+      "config": "base",
+      "repeat": 1,
+      "elapsedMs": 257.5,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 1,
+      "elapsedMs": 271.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 1,
+      "elapsedMs": 270.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 1,
+      "elapsedMs": 283.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "extension",
+      "repeat": 2,
+      "elapsedMs": 291,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 2,
+      "elapsedMs": 276.2,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 2,
+      "elapsedMs": 292.7,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 2,
+      "elapsedMs": 310.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 3,
+      "elapsedMs": 285.8,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 3,
+      "elapsedMs": 284.6,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 3,
+      "elapsedMs": 276.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 3,
+      "elapsedMs": 290.9,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "full",
+      "repeat": 4,
+      "elapsedMs": 309.7,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 4,
+      "elapsedMs": 268.7,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 4,
+      "elapsedMs": 288.7,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 4,
+      "elapsedMs": 361.5,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 5,
+      "elapsedMs": 300.6,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 5,
+      "elapsedMs": 268.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 5,
+      "elapsedMs": 282.6,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 5,
+      "elapsedMs": 286.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "extension",
+      "repeat": 6,
+      "elapsedMs": 268.8,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 6,
+      "elapsedMs": 270.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 6,
+      "elapsedMs": 287.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 6,
+      "elapsedMs": 285.5,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 7,
+      "elapsedMs": 283.3,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 7,
+      "elapsedMs": 290.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 7,
+      "elapsedMs": 276.2,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 7,
+      "elapsedMs": 282.7,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "full",
+      "repeat": 8,
+      "elapsedMs": 293.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 8,
+      "elapsedMs": 262.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 8,
+      "elapsedMs": 277.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 8,
+      "elapsedMs": 289.2,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 9,
+      "elapsedMs": 273.5,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "extension",
+      "repeat": 9,
+      "elapsedMs": 275.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 9,
+      "elapsedMs": 283.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 9,
+      "elapsedMs": 302.3,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "extension",
+      "repeat": 10,
+      "elapsedMs": 289.1,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": false
+    },
+    {
+      "config": "skill",
+      "repeat": 10,
+      "elapsedMs": 299.9,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "full",
+      "repeat": 10,
+      "elapsedMs": 306.4,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "pimordial_inspect"
+      ],
+      "hasSkill": true
+    },
+    {
+      "config": "base",
+      "repeat": 10,
+      "elapsedMs": 273.8,
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ],
+      "hasSkill": false
+    }
+  ],
+  "summary": [
+    {
+      "config": "base",
+      "runs": 10,
+      "medianMs": 275,
+      "minMs": 257.5,
+      "maxMs": 310.4
+    },
+    {
+      "config": "extension",
+      "runs": 10,
+      "medianMs": 279.9,
+      "minMs": 268.1,
+      "maxMs": 291
+    },
+    {
+      "config": "skill",
+      "runs": 10,
+      "medianMs": 283.4,
+      "minMs": 270.1,
+      "maxMs": 361.5
+    },
+    {
+      "config": "full",
+      "runs": 10,
+      "medianMs": 291.4,
+      "minMs": 283.4,
+      "maxMs": 309.7
+    }
+  ]
+}

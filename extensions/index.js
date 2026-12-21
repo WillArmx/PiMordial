@@ -18,6 +18,21 @@ export default function (pi) {
       }
     }
   });
+  pi.registerTool({
+    name: 'pimordial_diff_check',
+    label: 'PiMordial Git check',
+    description: 'Inspect Git status and check staged and unstaged tracked changes for whitespace errors and conflict markers. Does not run tests; untracked files are not checked.',
+    parameters: Type.Object({}),
+    async execute(_id, _params, signal, _onUpdate, ctx) {
+      try {
+        const report = await reviewChanges(ctx.cwd, { signal });
+        return { content: [{ type: 'text', text: formatReview(report) }], details: report };
+      } catch (error) {
+        if (signal?.aborted) throw error;
+        return { content: [{ type: 'text', text: `Git check failed: ${error.message}` }], details: { error: true } };
+      }
+    }
+  });
   pi.registerCommand('pimordial', {
     description: 'Show a project overview; optionally specify a relative subdirectory',
     handler: async (args, ctx) => {

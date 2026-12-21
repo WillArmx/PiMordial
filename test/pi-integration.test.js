@@ -107,3 +107,40 @@ test('real Pi runs the Git review command over RPC', { skip: !bin && 'Set PI_BIN
   assert.match(notification.message, /a\.txt/);
   assert(!notification.message.includes('CONFIDENTIAL'));
 });
+
+test('real Pi executes the Git check tool over RPC', { skip: !bin && 'Set PI_BIN to a Pi executable' }, async t => {
+  const { writeFile } = await import('node:fs/promises');
+  const home = await mkdtemp(join(tmpdir(), 'pimordial review -'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const env = { ...process.env, PI_CODING_AGENT_DIR: join(home, 'agent'), PI_OFFLINE: '1', HOME: home, USERPROFILE: home };
+  const git = (args) => {
+    const result = spawnSync('git', args, { cwd: home, env, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+  };
+  git(['init', '-q']);
+  await writeFile(join(home, 'a.txt'), 'CONFIDENTIAL  \n');
+  git(['add', 'a.txt']);
+  const notification = await new Promise((resolveNotice, reject) => {
+    const pi = piCommand(bin, ['--offline', '--mode', 'rpc', '--no-session', '--no-extensions', '--no-skills', '-e', join(root, 'eval/tool-probe.js')]);
+    const child = spawn(pi.command, pi.args, { cwd: home, env });
+    let buffer = '', stderr = '', found;
+    const timeout = setTimeout(() => { child.kill(); reject(new Error('Timed out waiting for review')); }, 20000);
+    child.on('error', reject);
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    child.stdout.on('data', chunk => {
+      buffer += chunk.toString();
+      const lines = buffer.split('\n'); buffer = lines.pop();
+      for (const line of lines) {
+        if (!line) continue;
+        const record = JSON.parse(line);
+        if (record.type === 'extension_ui_request' && record.method === 'notify') { found = record; child.stdin.end(); }
+      }
+    });
+    child.on('close', code => { clearTimeout(timeout); if (code === 0 && found) resolveNotice(found); else reject(new Error(`Pi exited ${code}: ${stderr}`)); });
+    child.stdin.write('{"type":"prompt","message":"/test_review"}\n');
+  });
+  const payload = JSON.parse(notification.message);
+  assert.equal(payload.details.staged.status, 'issues');
+  assert.match(payload.content[0].text, /a\.txt/);
+  assert(!payload.content[0].text.includes('CONFIDENTIAL'));
+});

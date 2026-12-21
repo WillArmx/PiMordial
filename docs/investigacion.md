@@ -31,6 +31,8 @@ Se consideraron tres enfoques: reemplazar el agente completo, instalar una gran 
 - [pnpm: workspaces](https://pnpm.io/workspaces): un repositorio puede agrupar varios paquetes. El inspector permite seleccionar un subdirectorio y evita asumir npm si su gestor podría estar definido en la raíz del workspace.
 - [OWASP: prevención de path traversal](https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html): se comparan rutas canónicas y se rechazan rutas externas; esto no elimina las carreras de sistema de archivos ni reemplaza una sandbox.
 
+- [API de extensiones de Pi](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/extensions.md) y [procesos hijos de Node](https://nodejs.org/api/child_process.html): la comprobación Git está disponible como herramienta del agente y propaga cancelación al proceso hijo; su salida acotada no sustituye la revisión del diff ni las pruebas. En configuraciones con `core.autocrlf`, se desactiva temporalmente `core.safecrlf` en las consultas Git de solo lectura para evitar que avisos de conversión oculten hallazgos de `--check`.
+
 ## Ablación de carga ejecutada
 
 Se probaron cuatro configuraciones sin proveedor ni modelo: Pi base, solo extensión, solo habilidad y paquete completo. Resultados detallados y reproducibilidad en [resultados](resultados/README.md). Esto comprueba integración y tiempo de arranque, no capacidad de programación.

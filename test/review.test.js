@@ -78,3 +78,21 @@ test('indicates when Git status output has been truncated', async t => {
   assert.equal(report.changes.truncated, true);
   assert.match(formatReview(report), /output truncated/);
 });
+
+test('reports whitespace findings when Git autocrlf would emit conversion warnings', async t => {
+  const dir = await repo(t);
+  git(dir, 'config', 'core.autocrlf', 'true');
+  await writeFile(path.join(dir, 'file.txt'), 'first  \n');
+  git(dir, 'add', 'file.txt');
+  await writeFile(path.join(dir, 'file.txt'), 'second  \n');
+  const report = await reviewChanges(dir);
+  assert.equal(report.staged.status, 'issues');
+  assert.equal(report.unstaged.status, 'issues');
+});
+
+test('honors cancellation instead of reporting an interrupted review as clean', async t => {
+  const dir = await repo(t);
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(reviewChanges(dir, { signal: controller.signal }), { name: 'AbortError' });
+});
